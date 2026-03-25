@@ -6,16 +6,22 @@ export default function App() {
   const [display, setDisplay] = React.useState('');
 
   const handlePress = (value) => {
-    setDisplay(display + value);
+    setDisplay((prev) => prev + value);
   };
 
-  const clearDisplay = () => {
-    setDisplay('');
+  const clearDisplay = () => setDisplay('');
+  const backspace = () => setDisplay((prev) => prev.slice(0, -1));
+
+  const handleDecimal = () => {
+    const parts = display.split(/[\+\-\*\/]/);
+    const last = parts[parts.length - 1];
+    if (!last.includes('.')) handlePress('.');
   };
 
   const calculate = () => {
     try {
-      setDisplay(eval(display).toString());
+      const result = eval(display);
+      setDisplay(result.toString());
     } catch {
       setDisplay('Erro');
     }
@@ -37,32 +43,45 @@ export default function App() {
       <View style={styles.container}>
         <Text style={styles.display}>{display || '0'}</Text>
 
+        {/* Linha 1 */}
         <View style={styles.row}>
           {renderButton('C', clearDisplay, '#b00020')}
+          {renderButton('⌫', backspace, '#616161')}
           {renderButton('/', () => handlePress('/'))}
           {renderButton('*', () => handlePress('*'))}
-          {renderButton('-', () => handlePress('-'))}
         </View>
 
+        {/* Linha 2 */}
         <View style={styles.row}>
           {renderButton('7', () => handlePress('7'))}
           {renderButton('8', () => handlePress('8'))}
           {renderButton('9', () => handlePress('9'))}
-          {renderButton('+', () => handlePress('+'), '#ff9800')}
+          {renderButton('-', () => handlePress('-'))}
         </View>
 
+        {/* Linha 3 */}
         <View style={styles.row}>
           {renderButton('4', () => handlePress('4'))}
           {renderButton('5', () => handlePress('5'))}
           {renderButton('6', () => handlePress('6'))}
-          {renderButton('=', calculate, '#4caf50')}
+          {renderButton('+', () => handlePress('+'), '#ff9800')}
         </View>
 
+        {/* Linha 4 */}
         <View style={styles.row}>
           {renderButton('1', () => handlePress('1'))}
           {renderButton('2', () => handlePress('2'))}
           {renderButton('3', () => handlePress('3'))}
+          {renderButton('=', calculate, '#4caf50')}
+        </View>
+
+        {/* Linha 5 */}
+        <View style={styles.row}>
           {renderButton('0', () => handlePress('0'))}
+          {renderButton('.', handleDecimal)}
+          {/* Usamos View transparente para manter o espaço */}
+          <View style={styles.button} />
+          <View style={styles.button} />
         </View>
       </View>
     </PaperProvider>
