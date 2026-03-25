@@ -2,9 +2,15 @@ import * as React from 'react';
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 export default function App() {
+  const [display, setDisplay] = React.useState('');
+
+  const handlePress = (value) => {
+    setDisplay(display + value);
+  };
+
   return (
     <View style={styles.container}>
-      <Text style={styles.display}>0</Text>
+      <Text style={styles.display}>{display || '0'}</Text>
 
       {[
         ['C', '/', '*', '-'],
@@ -14,7 +20,11 @@ export default function App() {
       ].map((row, i) => (
         <View key={i} style={styles.row}>
           {row.map((item) => (
-            <TouchableOpacity key={item} style={styles.button}>
+            <TouchableOpacity
+              key={item}
+              style={styles.button}
+              onPress={() => handlePress(item)}
+            >
               <Text style={styles.buttonText}>{item}</Text>
             </TouchableOpacity>
           ))}
