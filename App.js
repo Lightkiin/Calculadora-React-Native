@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text, Button, Provider as PaperProvider } from 'react-native-paper';
 
 export default function App() {
   const [display, setDisplay] = React.useState('');
@@ -8,29 +9,63 @@ export default function App() {
     setDisplay(display + value);
   };
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.display}>{display || '0'}</Text>
+  const clearDisplay = () => {
+    setDisplay('');
+  };
 
-      {[
-        ['C', '/', '*', '-'],
-        ['7', '8', '9', '+'],
-        ['4', '5', '6', '='],
-        ['1', '2', '3', '0'],
-      ].map((row, i) => (
-        <View key={i} style={styles.row}>
-          {row.map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={styles.button}
-              onPress={() => handlePress(item)}
-            >
-              <Text style={styles.buttonText}>{item}</Text>
-            </TouchableOpacity>
-          ))}
+  const calculate = () => {
+    try {
+      setDisplay(eval(display).toString());
+    } catch {
+      setDisplay('Erro');
+    }
+  };
+
+  const renderButton = (label, onPress, color = '#333') => (
+    <Button
+      mode="contained"
+      onPress={onPress}
+      style={[styles.button, { backgroundColor: color }]}
+      labelStyle={styles.buttonText}
+    >
+      {label}
+    </Button>
+  );
+
+  return (
+    <PaperProvider>
+      <View style={styles.container}>
+        <Text style={styles.display}>{display || '0'}</Text>
+
+        <View style={styles.row}>
+          {renderButton('C', clearDisplay, '#b00020')}
+          {renderButton('/', () => handlePress('/'))}
+          {renderButton('*', () => handlePress('*'))}
+          {renderButton('-', () => handlePress('-'))}
         </View>
-      ))}
-    </View>
+
+        <View style={styles.row}>
+          {renderButton('7', () => handlePress('7'))}
+          {renderButton('8', () => handlePress('8'))}
+          {renderButton('9', () => handlePress('9'))}
+          {renderButton('+', () => handlePress('+'), '#ff9800')}
+        </View>
+
+        <View style={styles.row}>
+          {renderButton('4', () => handlePress('4'))}
+          {renderButton('5', () => handlePress('5'))}
+          {renderButton('6', () => handlePress('6'))}
+          {renderButton('=', calculate, '#4caf50')}
+        </View>
+
+        <View style={styles.row}>
+          {renderButton('1', () => handlePress('1'))}
+          {renderButton('2', () => handlePress('2'))}
+          {renderButton('3', () => handlePress('3'))}
+          {renderButton('0', () => handlePress('0'))}
+        </View>
+      </View>
+    </PaperProvider>
   );
 }
 
@@ -39,28 +74,26 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#121212',
     justifyContent: 'flex-end',
-    padding: 20,
+    padding: 15,
   },
   display: {
     color: '#fff',
-    fontSize: 60,
+    fontSize: 64,
     textAlign: 'right',
     marginBottom: 20,
   },
   row: {
     flexDirection: 'row',
-    marginBottom: 15,
+    marginBottom: 10,
   },
   button: {
     flex: 1,
-    backgroundColor: '#1f1f1f',
     margin: 5,
-    padding: 20,
-    borderRadius: 15,
-    alignItems: 'center',
+    paddingVertical: 15,
+    borderRadius: 12,
   },
   buttonText: {
+    fontSize: 22,
     color: '#fff',
-    fontSize: 24,
   },
 });
