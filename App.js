@@ -1,11 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text style={styles.display}>0</Text>
+
+      {[
+        ['C', '/', '*', '-'],
+        ['7', '8', '9', '+'],
+        ['4', '5', '6', '='],
+        ['1', '2', '3', '0'],
+      ].map((row, i) => (
+        <View key={i} style={styles.row}>
+          {row.map((item) => (
+            <TouchableOpacity key={item} style={styles.button}>
+              <Text style={styles.buttonText}>{item}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      ))}
     </View>
   );
 }
@@ -13,8 +27,30 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#121212',
+    justifyContent: 'flex-end',
+    padding: 20,
+  },
+  display: {
+    color: '#fff',
+    fontSize: 60,
+    textAlign: 'right',
+    marginBottom: 20,
+  },
+  row: {
+    flexDirection: 'row',
+    marginBottom: 15,
+  },
+  button: {
+    flex: 1,
+    backgroundColor: '#1f1f1f',
+    margin: 5,
+    padding: 20,
+    borderRadius: 15,
     alignItems: 'center',
-    justifyContent: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 24,
   },
 });
