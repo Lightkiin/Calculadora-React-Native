@@ -43,7 +43,6 @@ export default function App() {
       <View style={styles.container}>
         <Text style={styles.display}>{display || '0'}</Text>
 
-        {/* Linha 1 */}
         <View style={styles.row}>
           {renderButton('C', clearDisplay, '#b00020')}
           {renderButton('⌫', backspace, '#616161')}
@@ -51,7 +50,6 @@ export default function App() {
           {renderButton('*', () => handlePress('*'))}
         </View>
 
-        {/* Linha 2 */}
         <View style={styles.row}>
           {renderButton('7', () => handlePress('7'))}
           {renderButton('8', () => handlePress('8'))}
@@ -59,7 +57,6 @@ export default function App() {
           {renderButton('-', () => handlePress('-'))}
         </View>
 
-        {/* Linha 3 */}
         <View style={styles.row}>
           {renderButton('4', () => handlePress('4'))}
           {renderButton('5', () => handlePress('5'))}
@@ -67,21 +64,18 @@ export default function App() {
           {renderButton('+', () => handlePress('+'), '#ff9800')}
         </View>
 
-        {/* Linha 4 */}
         <View style={styles.row}>
           {renderButton('1', () => handlePress('1'))}
           {renderButton('2', () => handlePress('2'))}
           {renderButton('3', () => handlePress('3'))}
-          {renderButton('=', calculate, '#4caf50')}
+          {renderButton('.', handleDecimal)}
         </View>
 
-        {/* Linha 5 */}
         <View style={styles.row}>
           {renderButton('0', () => handlePress('0'))}
-          {renderButton('.', handleDecimal)}
-          {/* Usamos View transparente para manter o espaço */}
           <View style={styles.button} />
           <View style={styles.button} />
+          {renderButton('=', calculate, '#4caf50')}
         </View>
       </View>
     </PaperProvider>
